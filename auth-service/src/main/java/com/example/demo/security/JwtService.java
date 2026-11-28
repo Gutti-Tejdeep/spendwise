@@ -36,4 +36,21 @@ public class JwtService {
                 .signWith(getSigningKey())
                 .compact();
     }
+    public String extractUsername(String token) {
+        return Jwts.parser()
+                .verifyWith(getSigningKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .getSubject();
+    }
+
+    public boolean isTokenValid(String token, String username) {
+        try {
+            String tokenUsername = extractUsername(token);
+            return tokenUsername.equals(username);
+        } catch (Exception e) {
+            return false;
+        }
+    }
 }
